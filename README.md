@@ -34,7 +34,24 @@ El detalle está en [docs/arquitectura.md](docs/arquitectura.md) y los motivos d
 
 ## Cómo arrancarlo
 
-Las instrucciones se agregarán con la primera versión que se pueda ejecutar.
+Por ahora solo se puede arrancar la base de datos. Necesitas Docker con Compose.
+
+1. Copia `.env.example` a `.env`.
+2. Arranca PostgreSQL y espera a que esté listo:
+
+   ```shell
+   docker compose up -d --wait
+   ```
+
+3. Comprueba que responde:
+
+   ```shell
+   docker compose exec postgres psql -U garantia -c "SELECT version()"
+   ```
+
+Desde tu equipo, la base está en `localhost:5433`. Si ese puerto está ocupado, cambia `POSTGRES_PORT` en `.env`.
+
+Para detenerla, usa `docker compose down`. Los datos se conservan; con `docker compose down -v` se borran.
 
 ## Contribuir
 
