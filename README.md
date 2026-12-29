@@ -34,7 +34,7 @@ El detalle está en [docs/arquitectura.md](docs/arquitectura.md) y los motivos d
 
 ## Cómo arrancarlo
 
-Por ahora solo se puede arrancar la base de datos. Necesitas Docker con Compose.
+Por ahora se puede arrancar la base de datos y crear sus tablas. Necesitas Docker con Compose y Node.js 26.
 
 1. Copia `.env.example` a `.env`.
 2. Arranca PostgreSQL y espera a que esté listo:
@@ -49,7 +49,19 @@ Por ahora solo se puede arrancar la base de datos. Necesitas Docker con Compose.
    docker compose exec postgres psql -U garantia -c "SELECT version()"
    ```
 
-Desde tu equipo, la base está en `localhost:5433`. Si ese puerto está ocupado, cambia `POSTGRES_PORT` en `.env`.
+4. Instala las dependencias y crea las tablas:
+
+   ```shell
+   npm ci
+   npm run build
+   npm run migrar -w servidor
+   ```
+
+   El último comando aplica solo las migraciones pendientes, así que se puede repetir.
+
+Las pruebas (`npm test`) necesitan la base encendida. Crean una base temporal y la borran al terminar.
+
+Desde tu equipo, la base está en `localhost:5433`. Si ese puerto está ocupado, cambia `POSTGRES_PORT` y `DATABASE_URL` en `.env`.
 
 Para detenerla, usa `docker compose down`. Los datos se conservan; con `docker compose down -v` se borran.
 
