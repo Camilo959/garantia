@@ -1,0 +1,9 @@
+{
+  "name": "garantia",
+  "private": true,
+  "engines": { "node": ">=26" },
+  "workspaces": ["servidor"],
+  "scripts": {
+    "build": "npm run build --workspaces"
+  }
+}
