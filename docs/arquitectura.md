@@ -14,13 +14,13 @@ flowchart LR
     worker -->|texto a campos| ia[Proveedor de IA]
 ```
 
-| Componente | Responsabilidad |
-| --- | --- |
-| API | Valida y guarda la factura, la encola y responde consultas. También sirve la interfaz web |
-| Worker | Obtiene el texto, extrae los campos y valida el resultado |
-| PostgreSQL | Guarda documentos, trabajos pendientes y vectores de búsqueda |
-| Almacenamiento S3 | Guarda los archivos originales |
-| Proveedor de IA | Convierte texto en campos. Se elige por configuración |
+| Componente        | Responsabilidad                                                                           |
+| ----------------- | ----------------------------------------------------------------------------------------- |
+| API               | Valida y guarda la factura, la encola y responde consultas. También sirve la interfaz web |
+| Worker            | Obtiene el texto, extrae los campos y valida el resultado                                 |
+| PostgreSQL        | Guarda documentos, trabajos pendientes y vectores de búsqueda                             |
+| Almacenamiento S3 | Guarda los archivos originales                                                            |
+| Proveedor de IA   | Convierte texto en campos. Se elige por configuración                                     |
 
 La API y el worker salen de la misma imagen y se inician con comandos distintos.
 
@@ -36,13 +36,13 @@ La API y el worker salen de la misma imagen y se inician con comandos distintos.
 
 ## Qué ocurre cuando algo falla
 
-| Falla | Comportamiento esperado |
-| --- | --- |
-| La IA no responde | Las facturas se siguen recibiendo y el trabajo se reintenta con espera creciente |
-| El worker se detiene de golpe | Su trabajo vuelve a estar disponible a los 5 minutos |
-| Un trabajo falla 5 veces | Queda marcado como fallido, con su error |
-| PostgreSQL no responde | `/readyz` devuelve 503 y la API deja de recibir tráfico, sin reiniciarse |
-| Falla la base después de guardar el archivo | Puede quedar un archivo sin documento, pero nunca un documento sin archivo |
+| Falla                                       | Comportamiento esperado                                                          |
+| ------------------------------------------- | -------------------------------------------------------------------------------- |
+| La IA no responde                           | Las facturas se siguen recibiendo y el trabajo se reintenta con espera creciente |
+| El worker se detiene de golpe               | Su trabajo vuelve a estar disponible a los 5 minutos                             |
+| Un trabajo falla 5 veces                    | Queda marcado como fallido, con su error                                         |
+| PostgreSQL no responde                      | `/readyz` devuelve 503 y la API deja de recibir tráfico, sin reiniciarse         |
+| Falla la base después de guardar el archivo | Puede quedar un archivo sin documento, pero nunca un documento sin archivo       |
 
 ## Reglas de operación
 

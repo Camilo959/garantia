@@ -1,0 +1,5 @@
+{
+  "sourceRoot": "src",
+  "entryFile": "api",
+  "compilerOptions": { "deleteOutDir": true }
+}

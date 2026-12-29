@@ -22,13 +22,13 @@ La IA propone los datos y la persona decide. La vigencia de una garantía se cal
 
 Una API recibe las facturas y responde de inmediato. Un worker las procesa después, en segundo plano. Ambos comparten el mismo código y usan PostgreSQL para los datos y la cola.
 
-| Capa | Tecnología |
-| --- | --- |
-| API y worker | Node.js 26, NestJS 12 y TypeScript |
-| Interfaz | React 19, Vite y TanStack Query |
-| Datos | PostgreSQL con pgvector, y Drizzle ORM |
-| Archivos | Almacenamiento compatible con S3 |
-| IA | Ollama o Gemini, según la configuración |
+| Capa         | Tecnología                              |
+| ------------ | --------------------------------------- |
+| API y worker | Node.js 26, NestJS 12 y TypeScript      |
+| Interfaz     | React 19, Vite y TanStack Query         |
+| Datos        | PostgreSQL con pgvector, y Drizzle ORM  |
+| Archivos     | Almacenamiento compatible con S3        |
+| IA           | Ollama o Gemini, según la configuración |
 
 El detalle está en [docs/arquitectura.md](docs/arquitectura.md) y los motivos de cada decisión, en [docs/adr/](docs/adr/).
 

@@ -1,0 +1,20 @@
+{
+  "name": "garantia",
+  "private": true,
+  "engines": {
+    "node": ">=26"
+  },
+  "workspaces": [
+    "servidor",
+    "web"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "lint": "biome ci .",
+    "format": "biome check --write .",
+    "test": "npm run test -w servidor"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12"
+  }
+}
