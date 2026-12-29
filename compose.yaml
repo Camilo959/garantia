@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: pgvector/pgvector:1.0.0-pg17
+    environment:
+      POSTGRES_USER: garantia
+      POSTGRES_DB: garantia
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?copia .env.example a .env}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - postgres-datos:/var/lib/postgresql/data
+    healthcheck:
+      # Con -h se comprueba TCP: durante la inicialización solo responde el socket local.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "garantia", "-d", "garantia"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres-datos:
