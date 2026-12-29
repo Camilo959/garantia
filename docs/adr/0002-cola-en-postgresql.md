@@ -29,4 +29,4 @@ El worker toma cada trabajo con `FOR UPDATE SKIP LOCKED`, para que dos workers n
 - La reserva, los reintentos y la espera entre ellos son código propio que hay que mantener y probar.
 - La cola y las consultas de los usuarios comparten los recursos de la misma base.
 
-Se revisará si la carga de la cola hace lentas las consultas de los usuarios. Pasar a un broker exigiría resolver la doble escritura, por ejemplo con el patrón *transactional outbox*.
+Se revisará si la carga de la cola hace lentas las consultas de los usuarios. Pasar a un broker exigiría resolver la doble escritura, por ejemplo con el patrón _transactional outbox_.
